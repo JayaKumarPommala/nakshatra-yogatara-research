@@ -15,11 +15,14 @@ main:fullscreen{background:#040c17;overflow:auto}
 #back{display:inline-block;color:#90ddff;text-decoration:none;font-size:15px;padding:3px 0}
 #back:hover{text-decoration:underline}
 nav{min-width:0}
+#shellLink{display:inline-block;text-decoration:none;border:1px solid #967846;border-radius:6px;padding:6px 11px}
+#shellLink:hover,#shellLink:focus-visible{background:#3e301f;border-color:#ffdc9b}
+@media(max-width:950px),(max-height:540px){#shellLink{font-size:14px;padding:6px}}
 select{max-width:100%}
 @media(max-width:600px){footer{justify-content:flex-start}#scrub{flex-basis:40%}nav{gap:5px}}
 @media (display-mode: fullscreen){#back{display:none}}
 </style><main id="app"><header><div><a id="back" href="index.html#pairs">← Nakṣatra Atlas</a><h1>Śiśumāra in Motion</h1></div>
-<nav id="views"><button>All views</button><button>Śiśumāra</button><button>Planets</button><button>Milky Way</button><button>Potter’s wheel</button><button>Combined orbit</button><button>Chest + wheel</button></nav>
+<nav id="views"><button>All views</button><button>Śiśumāra</button><button>Planets</button><button>Milky Way</button><button>Potter’s wheel</button><button>Combined orbit</button><button>Chest + wheel</button><a id="shellLink" href="brahmanda.html#shells">Brahmāṇḍa ↗</a></nav>
 <small>Drag a view to turn it</small></header>
 <canvas width="1920" height="1080" id="sky" aria-label="Animated 3D model with 28 nakṣatras on Śiśumāra, Dhruva, the orbiting planets, the Galactic centre and a spinning potter’s wheel."></canvas>
 <footer><button id="play">Pause</button><output id="clock"></output><input id="scrub" aria-label="Timeline" type="range" min="0" max="42" step=".01" value="0">
@@ -468,7 +471,7 @@ function compare(ctx,t,cams){
 
 const byId=id=>document.getElementById(id),canvas=byId('sky'),ctx=canvas.getContext('2d',{alpha:false}),range=byId('scrub'),pair=byId('pair'),play=byId('play'),app=byId('app');
 let sec=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,prev=performance.now(),mode=0,cameras=seq(5,()=>[0,0]),drag=null,dirty=true;
-const buttons=Array.from(byId('views').children);
+const buttons=Array.from(byId('views').querySelectorAll('button'));
 function choose(i){
  if((mode===5)!==(i===5))sec=0;
  mode=i;range.max=i===5?18:42;pair.hidden=i>1;byId("track").hidden=(i===3||i===5);dirty=true;
