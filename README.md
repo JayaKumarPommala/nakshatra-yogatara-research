@@ -1,6 +1,6 @@
 # Nakṣatra Atlas
 
-**[Explore the live 3D Nakṣatra Atlas](https://nakshatra-yogatara-atlas.givingjuniper1.chatgpt.site)**
+**[Explore the live 3D Nakṣatra Atlas](https://pommala08.github.io/nakshatra-yogatara-research/)** · [Alternate site](https://nakshatra-yogatara-atlas.givingjuniper1.chatgpt.site)
 
 **Which star represents each of the 28 lunar mansions?** A *nakṣatra* can name a whole group. Its *yogatārā* is the particular star selected to represent it. This project compares the descriptions in Sanskrit texts with the positions of stars in a reconstruction of the sky around 499 CE.
 
@@ -30,3 +30,5 @@ For Punarvasu, the Sūrya Siddhānta calls for the eastern member. That points t
 The catalogue includes Abhijit. Four additional stars serve as checks. The working identifications remain provisional, and the results do not establish a universal correction or a fixed zodiac origin.
 
 [Website source](docs/) · [Data provenance and licence](data/README.md)
+
+GitHub Pages serves the [`gh-pages` branch](https://github.com/pommala08/nakshatra-yogatara-research/tree/gh-pages). To publish an update, copy the contents of `main/docs/` to that branch’s root and keep `.nojekyll` in place.
