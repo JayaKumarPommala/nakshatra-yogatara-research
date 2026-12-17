@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pages: write
 
@@ -27,6 +28,7 @@ jobs:
           ref: main
 
       - name: Publish only the docs tree to gh-pages
+        id: mirror
         shell: bash
         run: |
           set -euo pipefail
@@ -46,13 +48,30 @@ jobs:
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             commit=$(git commit-tree "$tree" -p "$parent" -m "Publish atlas from $source")
             git push origin "$commit:refs/heads/gh-pages"
+            echo "published=$commit" >> "$GITHUB_OUTPUT"
           else
             echo "The published branch already matches docs."
           fi
 
-      # GITHUB_TOKEN pushes do not automatically start a Pages build.
-      # Re-request the build on a manual retry even if the branch is current.
-      - name: Request deployment from the configured Pages branch
+      # Some branch pushes already schedule Pages. Otherwise request a build
+      # explicitly, since a push made with GITHUB_TOKEN may not trigger one.
+      - name: Ensure GitHub Pages builds the published revision
+        if: steps.mirror.outputs.published != '' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          PUBLISHED_SHA: ${{ steps.mirror.outputs.published }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$PUBLISHED_SHA" ]]; then
+            sleep 5
+            runs="repos/$GITHUB_REPOSITORY/actions/runs?event=dynamic&head_sha=$PUBLISHED_SHA"
+            if gh api "$runs" --jq '.workflow_runs[]
+              | select(.name == "pages build and deployment")
+              | select(.status != "completed" or .conclusion == "success")
+              | .id' | grep -q '[0-9]'; then
+              echo "GitHub already scheduled Pages for $PUBLISHED_SHA."
+              exit 0
+            fi
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
