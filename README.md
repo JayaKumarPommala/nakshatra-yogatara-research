@@ -1,10 +1,14 @@
 # Nakṣatra Atlas
 
+**[Explore the live 3D Nakṣatra Atlas](https://nakshatra-yogatara-atlas.givingjuniper1.chatgpt.site)**
+
 **Which star represents each of the 28 lunar mansions?** A *nakṣatra* can name a whole group. Its *yogatārā* is the particular star selected to represent it. This project compares the descriptions in Sanskrit texts with the positions of stars in a reconstruction of the sky around 499 CE.
 
 **[Download the interactive atlas](https://github.com/pommala08/nakshatra-yogatara-research/archive/refs/heads/main.zip)** · [Browse the 28 stars](research/03-catalogue.md) · [Run the Python experiments](python/README.md)
 
-Extract the ZIP and open **`docs/index.html`** in a browser. The atlas works offline. Drag the sphere, select a gold point and open **View star group**. Turn on **Show historical positions** to compare each candidate with the text.
+For offline use, extract the ZIP and open **`docs/index.html`** in a browser.
+
+Drag the sphere, select a gold point and open **View star group**. Turn on **Show historical positions** to compare each candidate with the text.
 
 ## Start with the twins
 
