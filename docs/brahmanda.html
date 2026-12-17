@@ -1,0 +1,432 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brahmāṇḍa · Dhruva and the cosmic shells</title><link rel="icon" href="assets/dial.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060e19;color:#f6f3e9;font:16px/1.45 system-ui,-apple-system,sans-serif;--gold:#f3cc88;--sub:#a2b3c6;--b:#344151;--ink:#0b1725}
+button,a{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}button:hover,a:hover{color:var(--gold);background-color:#ffffff0a}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #85e3e3;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+header,nav,.row,.brand,.utility,.bar,.controls,.mode,.dock,.actions,.case,.title{display:flex;align-items:center}
+header{height:76px;padding:0 3%;justify-content:space-between;border-bottom:1px solid #293646;position:relative;z-index:1;background:#07101c}
+.brand{gap:12px;color:var(--gold);font:30px Georgia,serif;letter-spacing:.5px}.brand svg{width:41px;height:41px;stroke-width:1.15}
+nav{height:100%;gap:28px;position:absolute;left:50%;transform:translateX(-50%)}nav button{height:100%;white-space:nowrap;color:#a0b1c6;border-bottom:2px solid transparent;padding:1px 6px 0;font-size:15px;font-weight:500}nav button.on{color:var(--gold);border-color:var(--gold)}
+.utility{gap:20px}.utility button,.utility a{display:flex;align-items:center;gap:8px;font-size:14px;text-decoration:none}.utility a{border:1px solid #546173;padding:9px 14px;border-radius:9px}
+main{height:calc(100dvh - 76px);min-height:650px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 328px;grid-template-rows:minmax(0,1fr) auto;gap:0 25px;padding:0 3% 24px}
+#back{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene{position:relative;min-width:0;min-height:0}
+#sky{width:100%;height:100%;cursor:grab;touch-action:none;display:block}#sky:active{cursor:grabbing}
+aside{align-self:center;position:relative;border:1px solid #354356;background:linear-gradient(150deg,#122235f5,#0a1524f5);padding:24px;border-radius:18px;box-shadow:0 18px 56px #0003;max-height:100%;overflow:auto;scrollbar-width:thin}
+small,.caption{color:var(--sub);font-size:13px}h1,h2,h3,p{margin:0}h1,h2{font:normal 32px/1.16 Georgia,serif;letter-spacing:-.6px}
+aside>p{font-size:15px;color:#bacadb;margin:11px 0 18px;line-height:1.55}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:9px}
+#layers{border-top:1px solid var(--b);padding:13px 0 10px}.row{justify-content:space-between;gap:10px;padding:8px 0;font-size:15px;cursor:pointer}.row i{display:inline-block;width:10px;height:10px;background:var(--c);border-radius:50%;box-shadow:0 0 8px color-mix(in srgb,var(--c), transparent 70%)}.row span{flex:1}.row input{appearance:none;border:1px solid #62758b;background:#1a293a;width:32px;height:18px;border-radius:20px;cursor:pointer;margin:0;position:relative}.row input:before{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#b2c0d0;transition:.15s}.row input:checked{background:#ba9254;border-color:var(--gold)}.row input:checked:before{transform:translateX(14px);background:white}
+#readout{border-top:1px solid var(--b);padding-top:15px}#readout .case{justify-content:space-between;color:#b1c1d3;font-size:14px;margin-bottom:4px}#readout strong{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}#reading{font:26px Georgia,serif;margin-bottom:5px}#sub{font-size:14px;color:#a9bed5;display:block}
+.actions{position:absolute;bottom:17px;left:0;gap:10px}.case.buttons{border:1px solid #3d4d60;border-radius:9px;background:#0d1928db;overflow:hidden}.buttons button{height:38px;min-width:39px;padding:0 9px;font-size:14px}.buttons button+button{border-left:1px solid #354456}.hint{position:absolute;bottom:26px;right:0;display:flex;gap:8px;align-items:center;color:#a3b9ce;font-size:14px;pointer-events:none}
+.dock{grid-column:1/-1;position:relative;gap:22px;padding:18px 23px;border:1px solid #344358;border-radius:16px;background:#0d1929f7;box-shadow:0 8px 32px #0005}
+.controls{gap:14px}.controls button{width:32px;height:38px;color:#cddeed}.controls #play{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#132133;display:grid;place-items:center}.controls #play svg{fill:currentColor;stroke:none}
+.mode{gap:4px;background:#08111f;border:1px solid #344258;padding:4px;border-radius:10px}
+.mode button{padding:7px 14px;color:#afc0d3;font-size:14px;white-space:nowrap;border-radius:6px}.mode .on{background:#283d53;color:#fff}
+.track{flex:1;min-width:0}.title{justify-content:space-between;font-size:14px;gap:10px}.title span:last-child{font-variant-numeric:tabular-nums;color:var(--gold)}input[type=range]{width:100%;appearance:none;background:linear-gradient(to right,var(--gold) var(--fill),#344458 var(--fill));height:4px;border-radius:3px;cursor:pointer;display:block;margin:13px 0 6px}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid #ffedc6;background:#f4c575;border-radius:50%}
+#speed{font-size:15px;border:1px solid #425268;border-radius:9px;min-width:66px;padding:8px;color:var(--gold)}dialog{background:#101f31;color:white;border:1px solid #43556c;border-radius:16px;max-width:min(600px,94vw);padding:30px}dialog::backdrop{background:#020711c9}dialog p{color:#c6d4e4;margin:12px 0}dialog h3{font-size:16px;margin:20px 0 4px;color:var(--gold)}dialog a{color:#9cdce9}#close{float:right;padding:6px}.gone{display:none!important}
+@media(min-width:1550px){main{grid-template-columns:minmax(0,1fr) 370px}aside{padding:30px}.row{padding:11px 0;font-size:16px}aside>p{font-size:16px}}
+@media(max-height:825px) and (min-width:901px){aside{padding:17px 20px}.row{padding:5px 0}#layers{padding:8px 0}aside>p{margin:7px 0 11px;font-size:14px}h1{font-size:28px}.dock{padding:12px 18px}main{padding-bottom:16px}#readout{padding-top:10px}}
+@media(max-width:1100px){.utility button span{display:none}.hint{display:none}.dock{gap:14px}.mode button{padding:6px 10px}main{gap:0 12px;grid-template-columns:minmax(0,1fr) 300px}}
+@media(max-width:900px){header{height:106px;align-items:flex-start;padding-top:12px}.brand{font-size:26px}.brand svg{width:34px;height:34px}nav{height:44px;bottom:0;gap:20px}.utility{gap:12px}.utility a{padding:7px 10px}main{height:auto;display:flex;flex-direction:column;padding:0 14px 18px;min-height:0}#scene{height:clamp(360px,59svh,650px)}aside{order:3;width:100%;padding:20px;margin-top:14px}#layers{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.row{font-size:14px;gap:7px}.dock{order:2;display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:13px}.track{grid-row:2;grid-column:1/-1}.mode{justify-self:center}.actions{bottom:10px}.controls{gap:5px}#speed{min-width:53px}.controls #play{width:39px;height:39px}.mode button{padding:6px 8px}.title{font-size:13px}.kicker{margin-bottom:6px}h1{font-size:28px}}
+@media(max-width:490px){.dock{gap:9px;padding:12px 9px}.controls button{width:25px}.controls #play{width:34px;height:34px}.mode{padding:3px;gap:2px}.mode button{padding:6px 7px;font-size:13px}#speed{min-width:45px;font-size:13px;padding:6px 3px}.buttons button{min-width:35px;height:34px}#layers{grid-template-columns:1fr}.actions{left:50%;transform:translateX(-50%);white-space:nowrap}.utility a{font-size:13px}#scene{height:clamp(355px,52svh,520px)}}
+
+#special{margin-top:12px}#special:empty{display:none}
+.legendrow{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#c1d0e0;padding:6px 0}
+.legendrow b{font-size:14px;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
+#special input{margin:11px 0 15px}
+#special .help{color:#aec1d6;font-size:14px;margin-bottom:12px}
+#special .section{border-top:1px solid var(--b);padding:10px 0;margin-top:6px}
+#special .section p{font-size:15px;color:#d9e8f7}
+#special .section em{font-size:13px;display:block;color:#bdcce0;font-style:normal}
+#reading{font-size:24px}#sceneTitle{position:absolute;left:0;top:16px;pointer-events:none;color:#b9cada;font-size:14px}
+#sceneTitle strong{font-weight:500;color:var(--gold)}
+#anchor{position:absolute;top:14px;right:0;font-size:13px;color:#b3c8d8;pointer-events:none}
+@media(min-width:901px) and (max-width:1190px){nav{gap:8px}nav button{font-size:14px}.utility{gap:10px}}
+@media(max-width:900px){nav{width:100%;justify-content:center;gap:14px}nav button{font-size:14px}#sceneTitle,#anchor{font-size:12px;top:8px}#anchor{display:none}#special{margin-top:8px}}
+@media(max-width:490px){nav{gap:8px}nav button{font-size:13px;padding:0 4px}#sceneTitle{left:6px}.mode button{padding:6px 5px}#special .section p{font-size:14px}}
+@media(max-width:365px){nav{gap:3px}nav button{font-size:12px}.dock{gap:4px}.mode button{font-size:12px;padding:6px 4px}}
+@media(max-height:840px) and (min-width:901px){aside{padding:14px 18px}.row{padding:4px 0;font-size:14px}#special{margin-top:7px}.legendrow{padding:3px 0}#special .section{padding:6px 0}#special .help{margin-bottom:8px}#special input{margin:8px 0 12px}#layers{padding:6px 0}}
+#notes{overscroll-behavior:contain;max-height:88dvh;line-height:1.55}#close{position:sticky;top:0;background:#101f31;border-radius:6px;z-index:3}
+#notes details{border-top:1px solid #394b60;margin-top:12px;padding:11px 0 0}
+#notes summary{cursor:pointer;color:var(--gold);font-weight:600;line-height:1.5}
+#tara>summary{font-size:18px}#notes blockquote{margin:18px 0 10px;padding:11px 14px;border-left:2px solid var(--gold);background:#162a40;color:#fff0c8;font-size:17px;line-height:1.8}
+#notes .paper{margin:14px 0 0}#notes .paper p{margin:3px 0;font-size:15px}#notes .method{font-size:14px;color:#b5c2d0;margin:20px 0 18px}
+#notes ol{columns:2;font-size:14px;padding-left:30px;column-gap:38px}#notes li{break-inside:avoid;margin:5px 0}#notes a{overflow-wrap:anywhere}
+@media(max-width:550px){#notes{padding:17px}#notes ol{columns:1}#notes blockquote{font-size:16px;padding:8px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="16"/><ellipse cx="21" cy="21" rx="8" ry="16" transform="rotate(25 21 21)"/><ellipse cx="21" cy="21" rx="21" ry="6" transform="rotate(-17 21 21)"/><path d="M13 40L29 2"/><circle cx="21" cy="21" r="3" fill="currentColor"/></svg>Dhruva</div>
+<nav><button id="sphere" class="on">Celestial sphere</button><button id="shells">Cosmic shells</button><button id="galaxy">Ākāśagaṅgā</button></nav>
+<div class="utility"><button id="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></svg><span>Model guide</span></button><a href="shishumara.html">← Śiśumāra</a></div></header>
+<main><canvas id="back"></canvas><div id="scene"><canvas id="sky" tabindex="0" aria-label="Drag to turn the 3D model. Arrow keys turn the view. Space pauses motion."></canvas><div id="sceneTitle"></div><div id="anchor"></div>
+<div class="actions"><div class="case buttons"><button id="minus" title="Zoom out">−</button><button id="plus" title="Zoom in">+</button></div>
+<div class="case buttons"><button id="front">Side</button><button id="topview">Pole</button><button id="restore" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div></div><div class="hint"><svg viewBox="0 0 24 24"><path d="M8 12V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v7q0 6-6 6h-2q-3 0-5-3l-4-6q0-3 3-1l2 2Z"/></svg>Drag to rotate · Scroll to zoom</div></div>
+<aside><div class="kicker" id="source"></div><h1 id="name"></h1><p id="intro"></p><div id="special"></div><div id="layers"></div><div id="readout"><div class="case"><span id="subject"></span><strong id="angle"></strong></div><div id="reading"></div><span id="sub"></span></div></aside>
+<div class="dock"><div class="controls"><button id="play" title="Pause"></button><button id="rewind" title="Restart motion"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/><path d="M12 8v5l3 2"/></svg></button></div><div id="modes" class="mode"></div>
+<div class="track"><div class="title"><span id="clock"></span><span id="time"></span></div><input type="range" id="progress" min="0" max="10000" value="0" aria-label="Move through the cycle"></div><button id="speed" title="Change playback speed">1×</button></div></main>
+<dialog id="notes"><button id="close" aria-label="Close guide"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button><h2>Model guide</h2><h3>Two shells in the classical model</h3><p>Choose Cosmic shells and drag the separation slider. The stellar circuit has 27 equal longitude divisions. The Śiśumāra view shows the separate 28-name arrangement, including Abhijit. The outer shell encloses this classical geometry. Both surfaces are transparent and their spacing is compressed. Each value below is a circumference in yojanas.</p>
+<p>Solar circuit · 4,331,500.2<br>Stellar circuit · 259,890,012<br>Brahmāṇḍa · 18,712,080,864,000,000</p>
+<p>The solar value retains the fraction obtained from the lunar circuit and revolution counts. Multiplying by 60 gives the stellar circuit. Multiplying that by 72,000,000 gives the Brahmāṇḍa. These values describe circumference. <a href="https://sa.wikisource.org/wiki/सूर्यसिद्धान्तः/अध्यायः_१२" target="_blank" rel="noopener">Sūrya Siddhānta XII.80–90</a></p>
+<h3>Where is Ākāśagaṅgā?</h3><p>The sky view includes an optional Milky Way band projected on the celestial sphere. The modern tilt of about 60.2° to the ecliptic measures an angle. The classical 60× rule compares two lengths. The band represents the view from inside the Galaxy. Its tilt uses the <a href="https://aas.aanda.org/articles/aas/pdf/1998/01/ds1449.pdf" target="_blank" rel="noopener">ecliptic coordinates of the Galactic pole</a>. Its placement among the classical stars is illustrative. <a href="https://vedabase.io/en/library/sb/5/23/5/" target="_blank" rel="noopener">Bhāgavata 5.23.5</a> names Ākāśagaṅgā within Śiśumāra. The Galactic orbit shown here is a separate modern comparison.</p>
+<h3>Follow the ant on the wheel</h3><p>Choose Day and look down from the pole. The stellar wheel carries the Sun westward. In Year, the daily sweep is removed. Follow the Sun east through 27 equal nakshatra sectors. Together compresses a year of travel into three turns of the sky, so both motions stay visible.</p>
+<h3>Look along the equator</h3><p>Pause and select Side. The gold solar path tilts 24° to the blue celestial equator. The Moon crosses the solar plane at Rahu and Ketu. These nodes are opposite points. Hide the other planets to see the crossings.</p>
+<h3>Construction and limits</h3><p>The wooden globe, Meru rod, equator and sloping ring follow the <a href="https://sa.wikisource.org/wiki/सूर्यसिद्धान्तः/अध्यायः_१३" target="_blank" rel="noopener">Sūrya Siddhānta XIII.3–13</a>. The ant analogy comes from <a href="https://vedabase.io/en/library/sb/5/22/2/" target="_blank" rel="noopener">Bhāgavata 5.22.2</a>. The 27 divisions measure longitude. The separate 28-name tradition includes Abhijit.</p>
+<p>Positions start at an invented configuration. Mean periods are based on Sūrya Siddhānta I.29–34. Mercury and Venus oscillate around the Sun for illustration. Hoop spacing, planet sizes, star group shapes and planetary inclinations are schematic. This is a teaching model, unsuitable for dated predictions.</p>
+<h3>Two centres</h3><p>Dhruva marks a pole in the Earth-based view. Follow Earth and look at the pale line through it. The line travels with Earth and points toward the celestial pole. For clarity the animation holds its direction fixed and omits precession. </p><h3>Why 233.28 million years?</h3><p>The animation assigns 54 mahāyugas to one solar orbit around the Galactic centre. Multiplying 54 by 4.32 million years gives 233.28 million years, with a halfway point of 116.64 million. This is a proposed time scale. The Dhruva passages give no such period. For comparison, NASA gives a rounded estimate of about <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">230 million years</a>. The diagrams use circular orbits. The Galactic centre and the north celestial pole mark different directions. Spiral arms illustrate the background.</p>
+</dialog>
+<script>
+const T=Math.PI*2,D=T/360,S=Math.sin,C=Math.cos,wrap=a=>(a%T+T)%T;
+const mansions='Ashwini Bharani Krittika Rohini Mrigashira Ardra Punarvasu Pushya Ashlesha Magha Purva-Phalguni Uttara-Phalguni Hasta Chitra Swati Vishakha Anuradha Jyeshtha Mula Purva-Ashadha Uttara-Ashadha Shravana Dhanishtha Shatabhisha Purva-Bhadrapada Uttara-Bhadrapada Revati'.split(' ');
+function rz([x,y,z],a){return [C(a)*x-S(a)*y,S(a)*x+C(a)*y,z]}
+function rx([x,y,z],a){return [x,y*C(a)-z*S(a),y*S(a)+z*C(a)]}
+function circ(r,a,z=0){return [r*C(a),r*S(a),z]}
+function model(year=0,sweep=0,show={}){
+ let all=[],names=[],on=k=>show[k]!==false;
+ function ball(k,p,r,col,kind=''){all.push({k,p,r,col,kind})}
+ function pin(k,p,q,r,col){all.push({k,p,q,r,col})}
+ function loop(k,fn,r,col,n=144){all.push({k,fn,r,col,n})}
+ function label(text,p,col,priority=1){names.push({text,p,col,priority})}
+ const gold='#eab768',brass='#ae7940',copper='#95613a',ice='#73d3e8',silver='#a4c3df',sun='#ffca57',lunar='#dae9ff',purple='#c397e1'
+ const tilt=24*D,l=T*year,solar=wrap(l+32*D),node=wrap(148*D-l*232238/4320000)
+ const ecl=(r,a,z=0)=>rz(rx(circ(r,a,z),tilt),sweep)
+ const track=(r,a,i,h)=>rz(rx(rz(rx(circ(r,a-h),i),h),tilt),sweep)
+ const E=[0,0,0],axis=z=>[0,0,z];
+ ball('Earth',E,.206,'#25868e','globe');label('Earth',E,'#92e4dc',3)
+ for(let a=0;a<12;a++)loop('Globe meridians',t=>rz(rx(circ(.207,t),90*D),a*15*D),.00086,'#c3bd8d',64)
+ for(let j=-4;j<=4;j++)loop('Globe parallels',t=>circ(.207*C(j*D*18),t,.207*S(j*D*18)),.00095,'#c3bd8d',60)
+ if(on('frame')){
+ for(let h of [-1,1])for(let j=0;j<24;j++)pin('Meru',axis(h*(.20+.039*j)),axis(h*(.20+.039*(j+1))),.0135,gold)
+ for(let h of [-1,1]){
+ for(let [a,r,w] of [[.215,.042,.016],[.25,.027,.017],[.99,.048,.025],[1.03,.032,.018],[1.087,.022,.023]])pin('Pole fittings',axis((a-w)*h),axis((a+w)*h),r,brass)
+ ball('End cap',axis(h*1.115),.028,gold)
+ }
+ ball('Dhruva',axis(1.145),.029,'#fff5cb','star');label('Dhruva',axis(1.145),'#fff1bd',6);label('Meru axis',axis(-.795),gold,2)
+ for(let a of [0,90*D]){loop('Support hoop',t=>rz(rx(circ(.998,t),90*D),a),.0086,brass)
+ loop('Fine inlay',t=>rz(rx(circ(1.011,t),90*D),a),.0027,gold)}
+ for(let s of [-1,1])loop('Tropic',t=>circ(.99*C(tilt),t,s*.99*S(tilt)),.0026,'#97774a')
+ }
+ if(on('equator')){
+ loop('Equator',t=>circ(1.006,t),.006,ice);loop('Equator rim',t=>circ(1.021,t),.0024,ice)
+ for(let i=0;i<120;i++)pin('Hour divisions',circ(1.023,T*i/120),circ(i%5?.995:.973,T*i/120),.0016,ice)
+ label('Equator',circ(1.01,Math.PI+.26),ice,3)
+ }
+ if(on('stars')){
+ for(let z of [-.041,.041])loop('Stellar band',t=>ecl(1.041,t,z),.0056,gold)
+ for(let z of [-.03,.03])loop('Stellar engraving',t=>ecl(1.041,t,z),.0017,brass)
+ for(let j=0;j<27;j++){
+ let a=T*j/27,b=a+T/54
+ pin('Sector edges',ecl(1.041,a,-.042),ecl(1.041,a,.042),.0036,gold)
+ for(let i=1;i<=7;i++)pin('Band ticks',ecl(1.041,a+i*T/216,-.03),ecl(1.041,a+i*T/216,i===4?-.02:-.013),.00135,brass)
+ let active=Math.floor(solar*27/T)===j
+ ball(mansions[j],ecl(1.044,b),active?.019:.011,active?'#ffca6d':'#f9e5bb','gem')
+ if(active&&on('sun')){label(mansions[j].replace('-',' '),ecl(1.048,b),gold,4);for(let z of [-.04,.04])for(let i=0;i<10;i++)pin('Active sector',ecl(1.042,a+i*T/270,z),ecl(1.042,a+(i+1)*T/270,z),.0083,'#fff1a6')}
+ }
+ }
+ if(on('fixed')){
+ function fixed(az,el){return rz(circ(.967*C(el*D),az*D,.967*S(el*D)),sweep)}
+ const seven=[[197,55],[208,51],[221,53],[234,59],[251,55],[253,65],[235,68]].map(p=>fixed(...p))
+ seven.forEach((p,i)=>{ball('Saptarshi',p,.011,'#c7e6ff','gem');if(i)pin('Seven sages',p,seven[i-1],.0014,silver)})
+ pin('Seven sages',seven[6],seven[3],.0014,silver);label('Saptarshi',seven[3],silver,2)
+ for(let [n,a,h] of [['Abhijit',33,42],['Agastya',279,-53]]){ball(n,fixed(a,h),.013,silver,'gem');label(n,fixed(a,h),silver,1)}
+ }
+ if(on('sun')){
+ loop('Path of the Sun',t=>ecl(.655,t),.006,sun)
+ let p=ecl(.655,solar);ball('Sun',p,.061,sun,'sun');label('Sun',p,'#ffdc8b',6)
+ }
+ if(on('moon')){
+ const moonPath=a=>track(.35,a,4.5*D,node)
+ loop('Lunar path',moonPath,.0035,lunar)
+ let p=moonPath(221*D+l*57753336/4320000);ball('Moon',p,.033,lunar,'moon');label('Moon',p,lunar,5)
+ for(let [a,n] of [[node,'Rahu'],[node+Math.PI,'Ketu']]){let u=ecl(.35,a);ball(n,u,.014,purple,'node');label(n,u,purple,1)}
+ }
+ if(on('planets')){
+ let planets=[['Mercury',.45,solar+.41*S(l*3.15-1),3,50,.018,'#c5bebd'],['Venus',.548,solar+.78*S(l*.625-1.65),2,80,.027,'#f7cf9e'],['Mars',.749,165*D+l*2296832/4320000,1.6,65,.027,'#ff8b64'],['Jupiter',.837,316*D+l*364220/4320000,1.2,110,.044,'#dfad7c'],['Saturn',.92,249*D+l*146568/4320000,2.3,115,.033,'#e7cd9d']]
+ for(let [k,r,a,i,h,b,col] of planets){let fn=u=>track(r,u,i*D,h*D),p=fn(a)
+ loop(k+' path',fn,.0022,'#947c62');ball(k,p,b,col,k);label(k,p,col,2)
+ if(k==='Saturn') for(let rr of [.045,.052,.059])loop('Saturn rings',u=>rx(circ(rr,u),-.21).map((v,j)=>v+p[j]),.0026,col,42)}
+ }
+ return {all,names,solar,node}
+}
+if(typeof module!=='undefined')module.exports={model}
+if(typeof module!=='undefined')Object.assign(module.exports,{rx,circ,rz})
+
+</script><script>
+if(typeof module!=='undefined')Object.assign(globalThis,require('./model.js'))
+// Length ratios are kept separate from the illustrative drawing radii.
+// User's proposed 54-mahayuga comparison. Units are millions of Earth years.
+const galacticPeriod=54*4.32
+function galacticYears(phase){return (phase*galacticPeriod).toFixed(2)}
+const dimensions={solar:4331500.2,stellar:259890012,outer:18712080864000000}
+const d2r=Math.PI/180,yearAngle=2*Math.PI
+function shellGeometry(spread){
+ return {star:1.22+.41*spread,outer:1.52+1.02*spread}
+}
+const vadd=(a,b)=>a.map((u,i)=>u+b[i]),vsub=(a,b)=>a.map((u,i)=>u-b[i])
+// Express the Earth equator in the disk frame, with x along the planes' intersection.
+// J2000 north Galactic pole (RA 192.85948 deg, Dec 27.12825 deg), 180.023 deg longitude and 29.81 deg latitude.
+function earthAxisFrame(p){return rx(rz(rx(p,-23.44*d2r),-90.023*d2r),60.19*d2r)}
+function systemAt(t){
+ // A different illustrative clock is used at each scale. Every camera sees the same state.
+ const p=yearAngle*t,sun=circ(.615,.68-p)
+ const orbital=(r,q)=>rx(circ(r,q),60.19*d2r)
+ const earth=vadd(sun,orbital(.184,8*p+.15))
+ const moon=vadd(earth,rx(circ(.074,24*p+.67),65.3*d2r))
+ const mars=vadd(sun,rx(circ(.281,8*p/1.881+2.95),58.4*d2r))
+ const spin=40*p
+ return {sun,earth,moon,mars,spin,origin:[0,0,0]}
+}
+function relativeState(t,frame){
+ const state=systemAt(t),origin=state[['origin','sun','earth'][frame]]
+ const get=key=>vsub(state[key],origin)
+ return {earth:get('earth'),moon:get('moon'),sun:get('sun'),mars:get('mars'),origin:get('origin'),spin:state.spin}
+}
+if(typeof module!=='undefined') module.exports={galacticPeriod,galacticYears,systemAt,relativeState,shellGeometry,dimensions,earthAxisFrame}
+
+</script><script>
+const $=x=>document.getElementById(x),cv=$('sky'),ctx=cv.getContext('2d'),bg=$('back'),b=bg.getContext('2d'),PI=Math.PI;
+let w,h,unit,scale=1,yaw=-.52,pitch=.32,g=false,mode=2,ph=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,dirty=true,center,display={},views=[{band:false},{},{band:false}],clock=0
+const col=(s,l=1,a=1)=>{let n=parseInt(s.slice(1),16);return 'rgba('+[n>>16,(n>>8)&255,n&255].map(v=>Math.min(255,Math.round(v*l))).join(',')+','+a+')'}
+let seed=77;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const norm=()=>Math.sqrt(-2*Math.log(rand()+1e-9))*S(rand()*T)
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(.04,r),0,T);c.fill()}
+function glow(c,x,y,r,color,opacity){let a=c.createRadialGradient(x,y,0,x,y,r);for(let [s,o] of [[0,1],[.2,.55],[.5,.15],[1,0]])a.addColorStop(s,col(color,1,opacity*o));dot(c,x,y,r,a)}
+function stroke(a,d,f,size){ctx.lineWidth=size;ctx.strokeStyle=f;ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...d.slice(0,2));ctx.stroke()}
+function resize(){let ratio=Math.min(window.devicePixelRatio||1,2);for(let a of [cv,bg]){a.width=Math.round(a.clientWidth*ratio);a.height=Math.round(a.clientHeight*ratio);a.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
+ w=cv.clientWidth;h=cv.clientHeight;dirty=true;let u=bg.clientWidth,v=bg.clientHeight;seed=781
+ glow(b,w*.54,h*.48,Math.max(w*.72,h*.8),'#17466d',.46)
+ for(let j=0;j<540;j++){let x=rand()*u;glow(b,x,h*.78-x*.46+norm()*82,rand()*118+12,j%4?'#2e5894':'#936f69',.046)}
+ for(let i=0;i<u*v/250;i++){let x=rand()*u,y=rand()*v,r=.2+rand()**6*1.05,f=rand()<.8?'#aed5fa':'#ffe7ae';if(i%5===0)y=h*.78-x*.46+norm()*78;if(r>1.13)glow(b,x,y,6,f,.27);dot(b,x,y,r,col(f,1,.14+rand()*.66))}
+}
+const P=([x,y,z])=>{let u=x*C(yaw)-y*S(yaw),v=x*S(yaw)+y*C(yaw);return [w*.5+unit*u,center-unit*(z*C(pitch)+v*S(pitch)),z*S(pitch)-v*C(pitch)]}
+function globe(x,y,r){
+ let grd=ctx.createRadialGradient(x-r*.42,y-r*.53,0,x,y,1.13*r)
+ ;['#59a4a5','#307476','#194557','#082234','#06111c'].forEach((s,i)=>grd.addColorStop(i/4,s))
+ dot(ctx,x,y,r,grd);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.clip()
+ for(let i=0;i<60;i++){let v=(i-30)/31;let u=r*Math.sqrt(1-v*v);ctx.beginPath();ctx.moveTo(x-u,y+r*v);ctx.bezierCurveTo(x-u/2,y+r*v+S(i*.6)*3,x+u*.4,y+r*v+S(i*.6)*2,x+u,y+r*v);ctx.strokeStyle=i%2?'#efc17115':'#0323312a';ctx.lineWidth=.78;ctx.stroke()}
+ for(let land of [[[35,35],[52,31],[60,23],[69,23],[78,8],[82,12],[88,22],[96,16],[101,5],[106,10],[108,18],[121,27],[128,38],[138,45],[150,60],[128,69],[86,76],[59,67],[38,55],[16,62],[4,57],[15,43],[32,40]],[[32,31],[46,30],[55,17],[44,12]], [[-18,15],[-6,34],[14,37],[31,32],[44,13],[51,12],[41,-4],[36,-22],[19,-35],[13,-21],[8,-2],[-9,4]],[[113,-22],[132,-11],[146,-14],[153,-29],[137,-39],[118,-33]],[[96,4],[106,-6],[119,-8],[111,-4]],[[114,5],[119,8],[121,-1],[112,-4]]]){
+ let pts=land.map(([a,e])=>P(circ(.206*C(e*D),(a-145)*D,.206*S(e*D))))
+ if(pts.every(q=>q[2]<0))continue
+ ctx.beginPath();for(let q of pts.filter(q=>q[2]>=-.006))ctx.lineTo(q[0],q[1]);ctx.closePath();ctx.fillStyle='#e5bd78a8';ctx.fill()}
+ ctx.restore();ctx.strokeStyle='#f3ce7b';ctx.lineWidth=1.1;ctx.stroke()
+}
+function sphere(v,p){
+ let [x,y,z]=p,r=Math.max(v.r*unit,v.kind==='gem'?2.15:1.25),k=v.kind
+ if(k==='globe'){globe(x,y,r);return}
+ if(['star','gem','sun'].includes(k))glow(ctx,x,y,r*(k==='sun'?4.4:5),k==='sun'?'#ff990e':v.col,.87)
+ let a=ctx.createRadialGradient(x-r*.4,y-r*.48,0,x,y,r*1.12);
+ for(let [f,lum] of [[0,1.75],[.32,1.16],[.67,k==='sun'?1:.8],[1,k==='sun'?.79:.27]])a.addColorStop(f,col(v.col,lum))
+ dot(ctx,x,y,r,a)
+ if(k==='Jupiter'||k==='moon'){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.clip()
+ if(k==='Jupiter'){for(let i=-3;i<=3;i++)stroke([x-r,y+i*r*.24],[x+r,y+i*r*.24+r*.15],i%2?'#65352377':'#fff7ca6b',r*.14)}
+ else for(let i=0;i<6;i++)dot(ctx,x+r*.58*C(i),y+r*.58*S(i),r*.19,'#56607845')
+ ctx.restore()}
+ if(k==='node'){ctx.strokeStyle=v.col;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x,y,r+2,0,T);ctx.stroke()}
+}
+function labels(items){
+ if(display.labels===false)return
+ let blocks=items.map(({text,p})=>[...P(p),text==='Sun'?.069*unit:text==='Jupiter'?.05*unit:8]);let rects=[],fs=w<530?12:14;ctx.font='500 '+fs+'px system-ui';ctx.textBaseline='middle'
+ for(let {text,p,col:color,priority} of items.sort((a,d)=>d.priority-a.priority)){
+ let [x,y,z]=P(p);let dx=x-w/2,dy=y-center;if(!g&&z<0&&Math.hypot(dx,dy)<unit*.206)continue
+ if(w<540&&priority<3)continue
+ let tw=ctx.measureText(text).width,sgn=dx<0?-1:1,sy=dy<0?-1:1
+ if(text==='Earth'){sgn=-1;sy=-1}
+ let found=false
+ for(let L of [1,1.6,2.3])for(let s of [sy,-sy])for(let d of [sgn,-sgn]){
+ if(found)break
+ let l=text==='Earth'&&!g?unit*.21:text==='Galactic centre'?30:g?Math.max(15,.042*unit):16,off=w<520?9:17,ax=x+d*(l*.82+off*L),ay=y+s*(l*.62+off*L),X=d===1?ax+5:ax-5-tw
+ if(x<0||x>w||y<0||y>h||X<6||X+tw>w-6||ay<11||ay>h-53||rects.some(([left,right,cy])=>Math.abs(cy-ay)<fs+9&&X<right+10&&X+tw>left-10))continue
+ if(blocks.some(([xx,yy,zz,r])=>xx>=X-r-4&&xx<=X+tw+r+4&&Math.abs(ay-yy)<r+fs*.76))continue
+ if(!g&&Math.abs(ay-center)<unit*.20&&X+tw>w/2-unit*.19&&X<w/2+unit*.19)continue
+ let q=[x+d*(l*.55),y+s*(l*.45)]
+ stroke(q,[ax-d*5,ay],col(color,1,.64),.9);stroke([ax-d*5,ay],[ax,ay],color,1)
+ ctx.fillStyle='#05101ed9';ctx.beginPath();ctx.roundRect(X-4,ay-fs*.75-1,tw+8,fs*1.5+2,4);ctx.fill();ctx.fillStyle=color;ctx.fillText(text,X,ay);rects.push([X,X+tw,ay]);found=true
+ }
+ }}
+function renderSphere(yr,sw){
+ if(!shell&&display.band)milky(sw,1.06,false)
+ let m=model(yr,sw,display),queue=[]
+ function segment(a,b,v){queue.push({p:a,q:b,z:(a[2]+b[2])/2,v})}
+ for(let v of m.all){
+ if(v.fn){let p=P(v.fn(0));for(let j=1;j<=v.n;j++){let q=P(v.fn(T*j/v.n));segment(p,q,v);p=q}}
+ else if(v.q)segment(P(v.p),P(v.q),v)
+ else{let p=P(v.p);queue.push({v,p,z:p[2]+v.r*.96})}}
+ queue.sort((a,b)=>a.z-b.z);ctx.lineCap='round'
+ for(let {v,p,q,z} of queue){if(!q){sphere(v,p);continue}
+ let big=v.r>.004,thin=v.r<.0012,back=z<0,wd=Math.max(thin?.5:.76,unit*v.r*2)
+ let lum=.97+S(p[0]*.012+p[1]*.008)*.17+z*.18
+ stroke(p,q,col(v.col,lum,big?.96:thin?.54:back?.62:.9),wd)
+ if(big&&wd>2.1)stroke([p[0]-.55,p[1]-.52],[q[0]-.55,q[1]-.52],col(v.col,1.58,.76),wd*.29)
+ }
+ labels(m.names);if(!shell&&display.band)milky(sw,1.06,true)
+ let n=m.solar*27/T|0;$('reading').textContent=mansions[n].replace('-',' ');$('angle').textContent=(m.solar/D).toFixed(1)+'°';$('sub').textContent='Sector '+(n+1)+' of 27  ·  '+(1+Math.floor((m.solar*27/T-n)*4))+' of 4 padas'
+}
+let dust=[],band=[],spread=.78,shell=false,solarAngles=[0,0,0],frameKey=0
+for(let i=0;i<17500;i++){let r=rand()**.82,a=(i%4)*PI/2-3.4*Math.log(r+.11)+norm()*.16;if(i%6===0)a=T*rand();dust.push([circ(r,a,norm()*(.012+.043*(1-r)**4)),rand(),i%3])}
+for(let i=0;i<2500;i++){let a=rand()*T;let z=norm()*.065;band.push([a,z,rand()])}
+function milky(sw,R,half){
+ const plane=(a,z)=>rz(rx(rz(rx(circ(R*C(z),a,R*S(z)),60.19*D),270.023*D),24*D),sw)
+ for(let [a,z,s] of band){let [x,y,depth]=P(plane(a,z));if((depth>=0)!==half)continue
+ if(s>.96)glow(ctx,x,y,13,'#8caaff',.20)
+ ctx.fillStyle=col(a>2.6&&a<3.6?'#ffe1aa':'#adc8ff',1,.14+.56*s);ctx.fillRect(x,y,.36+s,.36+s)}
+ if(half)labels([{text:'Ākāśagaṅgā',p:plane(2.62,0),col:'#c7dbff',priority:4}])
+}
+function curve(fn,f,lw=1,n=144){ctx.strokeStyle=f;ctx.lineWidth=lw;ctx.beginPath()
+ for(let i=0;i<=n;i++){let a=P(fn(i/n));ctx.lineTo(a[0],a[1])}ctx.stroke()}
+function glass(r,color,near,sw){
+ const x=w/2,y=center,R=r*unit
+ if(!near){
+ let grad=ctx.createRadialGradient(x,y,0,x,y,R)
+ for(let [s,o] of [[0,.013],[.74,.044],[.95,.10],[.99,.22],[1,.04]])grad.addColorStop(s,col(color,1,o))
+ dot(ctx,x,y,R,grad)
+ }else{
+ ctx.beginPath();ctx.arc(x,y,R,0,T);ctx.strokeStyle=col(color,1.15,.86);ctx.lineWidth=1.45;ctx.stroke()
+ ctx.beginPath();ctx.arc(x,y,R-3,PI*1.05,PI*1.6);ctx.strokeStyle=col(color,1.6,.34);ctx.lineWidth=2;ctx.stroke()
+ }
+ if(display.grid===false)return
+ function net(fn,alpha){
+ ctx.beginPath();let first=true
+ for(let i=0;i<=132;i++){let [x,y,d]=P(fn(T*i/132));if((d>=0)!==near){first=true;continue}
+ if(first)ctx.moveTo(x,y);else ctx.lineTo(x,y);first=false}
+ ctx.strokeStyle=col(color,1,alpha*(near?1:.41));ctx.lineWidth=.84;ctx.stroke()}
+ for(let i=0;i<9;i++)net(a=>rz(rx(circ(r,a),PI/2),sw+i*PI/9),.23)
+ for(let j=-4;j<=4;j++)net(a=>circ(r*C(j*18*D),a,r*S(j*18*D)),j?.21:.46)
+}
+function shells(t,sw){
+ let {star,outer}=shellGeometry(spread)
+ unit=unit*1.14/outer
+ const en=display.stellar!==false,ex=display.outer!==false
+ if(ex)glass(outer,'#80baff',false,0)
+ if(en)glass(star,'#f5bd6b',false,sw)
+ const bandPoint=a=>rz(rx(circ(star,a),24*D),sw)
+ if(en){
+ curve(u=>bandPoint(T*u),'#eabc6abf',1.2)
+ for(let j=0;j<27;j++){let [x,y,d]=P(bandPoint(T*(j+.5)/27));let bright=j===Math.floor(wrap(T*t+32*D)*27/T)
+ if(d>=0)continue
+ glow(ctx,x,y,bright?15:8,'#ffc875',.7);dot(ctx,x,y,bright?3.8:1.9,'#ffdc91')}
+ }
+ if(display.band)milky(sw,star,false)
+ let saved=display
+ display={frame:true,equator:true,stars:false,planets:saved.planets,moon:saved.planets,sun:true,fixed:false,labels:false}
+ renderSphere(t,sw);display=saved
+ if(en){glass(star,'#f5bd6b',true,sw)
+ for(let j=0;j<27;j++){let [x,y,d]=P(bandPoint(T*(j+.5)/27));if(d<0)continue
+ let bright=j===Math.floor(wrap(T*t+32*D)*27/T)
+ glow(ctx,x,y,bright?17:10,'#ffc875',.88);dot(ctx,x,y,bright?4:2.2,'#ffdf98')}}
+ if(ex)glass(outer,'#80baff',true,0)
+ if(display.band)milky(sw,star,true)
+ const pins=[]
+ const skyPos=(r,a)=>rz(rx([r*C(a),0,r*S(a)],-pitch),-yaw)
+ if(ex)pins.push({text:'Brahmāṇḍa',p:skyPos(outer,2.22),col:'#a1d4ff',priority:5})
+ if(en)pins.push({text:'Bhakakṣā',p:skyPos(star,.32),col:'#ffda94',priority:5})
+ pins.push({text:'Sun',p:rz(rx(circ(.655,32*D+t*T),24*D),sw),col:'#ffd775',priority:4})
+ if(w>500)pins.push({text:'Earth',p:[0,0,0],col:'#a6fff3',priority:3})
+ labels(pins)
+ $('angle').textContent='× 72,000,000';$('reading').textContent='4.32 billion × solar';$('sub').textContent='Outer circumference · classical ratio'
+}
+function spinningEarth(pos,t,rad){
+ let [x,y]=P(pos),r=rad*unit,spin=T*40*t
+ const local=(u,v)=>vadd(pos,earthAxisFrame(circ(rad*C(v),u+spin,rad*S(v))))
+ const axis=h=>P(vadd(pos,earthAxisFrame([0,0,h*rad])))
+ glow(ctx,x,y,r*1.9,'#47c9ff',.8)
+ if(display.axis!==false)stroke(axis(-1.59),axis(3.2),'#bce9f4',1.2)
+ dot(ctx,x,y,r,'#247dcc')
+ ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.clip()
+ for(let [lon,lat,sx,sy] of [[0,.56,.66,.49],[.42,.35,.39,.38],[-.43,.07,.42,.42],[-.56,-.37,.27,.36],[1.28,-.5,.34,.24],[2.98,.73,.85,.4],[3.48,.46,.37,.38],[3.7,-.22,.44,.43],[3.64,-.6,.23,.42],[-2.24,.38,.23,.25]]){
+ ctx.beginPath();let n=0;for(let i=0;i<51;i++){
+ let a=T*i/50,f=.90+.14*C(5*a+lon)+.07*S(9*a+lat)
+ let [u,v,d]=P(local(lon+sx*C(a)*f,lat+sy*S(a)*f))
+ if(d>=P(pos)[2]){ctx.lineTo(u,v);n++}}
+ if(n){ctx.closePath();ctx.fillStyle='#89d8b2';ctx.fill()}}
+ for(let j=-2;j<=2;j++)curve(a=>local(a*T,j*PI/6),'#d7fcff55',.65,44)
+ for(let j=0;j<6;j++)curve(a=>local(j*PI/6,a*T),'#d7fcff44',.65,44)
+ let shade=ctx.createRadialGradient(x-r*.45,y-r*.48,0,x,y,r*1.08);shade.addColorStop(0,'#eeffff6b');shade.addColorStop(.57,'#00153611');shade.addColorStop(1,'#000718de');dot(ctx,x,y,r,shade);ctx.restore()
+ ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.strokeStyle='#92f7ff';ctx.lineWidth=1;ctx.stroke()
+ if(display.axis!==false)dot(ctx,...axis(3.2).slice(0,2),2,'#ccffff')
+}
+function gal(t,phase){
+ let {sun,earth,moon,mars,origin}=relativeState(t,mode),core=P(origin)
+ let ns=[{text:'Galactic centre',p:origin,col:'#fff1d6',priority:6},{text:'Sun',p:sun,col:'#ffdf89',priority:5},{text:'Earth',p:earth,col:'#88e5ff',priority:6}]
+ if(mode && display.axis!==false) ns.push({text:'North pole direction',p:vadd(earth,earthAxisFrame([0,0,.029*3.2])),col:'#bae8f5',priority:3})
+ if(display.disk!==false){for(let [q,s,o] of dust){let [x,y,z]=P(vadd(q,origin));if(x<-50||y<-50||x>w+50||y>h+50)continue
+ let u=q[0]*q[0]+q[1]*q[1],color=u<.075?'#ffc387':o?'#9bbcfb':'#f8eddf'
+ if(s>.94)glow(ctx,x,y,Math.min(24,unit*.059),color,mode?.087:.19)
+ ctx.fillStyle=col(color,1,(mode?.46:1)*(.29+s*.65));let b=.36+s**4*1.5;ctx.fillRect(x,y,b,b)}}
+ glow(ctx,core[0],core[1],unit*.25,'#ffbb72',.88);glow(ctx,core[0],core[1],unit*.11,'#fff6ce',.96);dot(ctx,core[0],core[1],4,'#fffbe4')
+ if(display.route!==false)curve(u=>vadd(origin,circ(.615,T*u)),'#ffd388b3',1.6)
+ let shifted=(r,d,center)=>u=>vadd(center,rx(circ(r,T*u),d*D))
+ curve(shifted(.184,60.19,sun),'#83d2f2bb',1.4)
+ if(display.mars!==false){curve(shifted(.281,58.4,sun),'#ff9c7977',1.1);ns.push({text:'Mars',p:mars,col:'#ffa07d',priority:3})}
+ if(display.moon!==false){curve(shifted(.074,65.3,earth),'#dde9ff88',.91);if(mode)ns.push({text:'Moon',p:moon,col:'#e7eeff',priority:4})}
+ if(display.trail!==false){
+ const trailKey=mode===2?'sun':'earth'
+ let q=P(relativeState(t,mode)[trailKey])
+ for(let j=1;j<=215;j++){let p=P(relativeState(t-j*.00105,mode)[trailKey]);stroke(q,p,col(mode===2?'#ffcb6d':'#61e8ff',1,.95*(1-j/216)),(1-j/216)*3.8+.4);q=p}
+ }
+ let bodies=[['Sun',sun,.037,'#ffbd48'],['Earth',earth,.029,'#65ecff']]
+ if(display.mars!==false)bodies.push(['Mars',mars,.014,'#fd8b68'])
+ if(display.moon!==false)bodies.push(['Moon',moon,.008,'#dce6f3'])
+ bodies.sort((a,b)=>P(a[1])[2]-P(b[1])[2])
+ for(let [key,p,r,color] of bodies)if(key==='Earth')spinningEarth(p,t,r);else sphere({kind:key==='Sun'?'sun':key,r,col:color},P(p))
+ labels(ns)
+ $('angle').textContent=(phase*360).toFixed(1)+'°';$('reading').textContent=galacticYears(phase)+' million years';$('sub').textContent='Model · 54 mahāyugas = '+galacticYears(1)+' Myr'
+ $('orbit').textContent=(wrap(8*T*t+.15)/D).toFixed(1)+'°';$('spin').textContent=(wrap(40*T*t)/D).toFixed(0)+'°'
+}
+const defs=[['frame','Meru & support hoops','#c89357'],['equator','Celestial equator','#78d6eb'],['sun','Sun & ecliptic','#ffbf4e'],['stars','27 nakshatras','#f6dfb5'],['moon','Moon & lunar nodes','#c8cdea'],['planets','Five planets','#f59672'],['fixed','Stellar landmarks','#a2cbfa'],['band','Ākāśagaṅgā band','#829df9'],['labels','Labels','#cbdae7']]
+const galdefs=[['disk','Spiral arms','#b3caff'],['route','Sun’s Galactic orbit','#ffcb76'],['trail','Motion trail','#70dbd8'],['axis','Earth’s spin axis','#abedff'],['moon','Moon','#e3e4ed'],['mars','Mars','#ff9365'],['labels','Labels','#cbdae7']]
+const shelldefs=[['stellar','Stellar shell · Bhakakṣā','#f6c37a'],['outer','Brahmāṇḍa','#82beff'],['grid','Surface grid','#8ca5bc'],['band','Ākāśagaṅgā band','#b3b8ff'],['planets','Moon & planets','#c5dfed'],['labels','Labels','#cbdae7']]
+function camera(){pitch=g?.82:shell?.44:.32;yaw=g?-.26:-.52;scale=1;dirty=true}
+function setMode(n,init=false){mode=n;if(!g||init)ph=0;dirty=true
+ if(g){scale=1;$('sceneTitle').innerHTML='Camera · <strong>'+['Galactic centre','Sun','Earth'][mode]+'</strong>'}
+ else $('sceneTitle').innerHTML=shell?'Classical model · <strong>Compressed distances</strong>':'View from <strong>Earth</strong>'
+ $('anchor').textContent=g?'Separate clocks · magnified orbits':''
+ ;[...$('modes').children].forEach((el,i)=>{el.classList.toggle('on',i===mode);el.setAttribute('aria-pressed',i===mode)})
+ $('intro').textContent=g?['Earth spins and circles the Sun while both travel around the Milky Way. The blue trail follows Earth.','Follow the Sun. The nearby blue globe spins while the Moon travels with it. The Galaxy moves behind them.','Follow Earth. Its centre stays in the same place on screen while the surface turns. The gold trail follows the Sun.'][mode]:shell?'Bhakakṣā spans 60× the Sun’s circuit. Brahmāṇḍa encloses both.':['Watch the sky turn around Dhruva in one stellar day. The Sun moves just under one degree against the stars.','The sky’s daily turn is removed. Watch the Sun cross the equator twice as it follows the tilted gold ring.','The sky turns around Dhruva as the Sun moves through the nakshatras. Three sky turns represent one year here.'][mode]
+ $('clock').textContent=g?'Galactic orbit · 233.28 million years': ['Sidereal day','Solar year','Combined motion · schematic'][mode]}
+function setup(section){g=section===1;shell=section===2;display=views[section];camera()
+ $('name').textContent=g?'Earth in motion':shell?'Brahmāṇḍa':'The celestial sphere'
+ $('source').textContent=g?'Milky Way · proposed period':shell?'Sūrya Siddhānta · XII':'Sūrya Siddhānta · XIII'
+ $('subject').textContent=g?'Galactic angle':shell?'Stellar to outer shell':'Sun’s nakshatra'
+ for(let [key,v] of [['galaxy',g],['sphere',!g&&!shell],['shells',shell]]){$(key).classList.toggle('on',v);$(key).setAttribute('aria-pressed',v)}
+ $('special').innerHTML=g?'<div class="section"><div class="legendrow">Earth around Sun<b id="orbit"></b></div><div class="legendrow">Earth’s spin<b id="spin"></b></div></div><div class="help">Distances enlarged. The spin, solar year and Galactic year run on different clocks.</div>':shell?'<label class="legendrow" for="spread">Shell separation<b id="percent"></b></label><input type="range" min="0" max="100" id="spread"><div class="section"><em>Classical circumferences in yojanas</em><div class="legendrow">Sun<b>4,331,500.2</b></div><div class="legendrow">Stars · 60× Sun<b>259,890,012</b></div><div class="legendrow">Outer<b>18,712,080,864,000,000</b></div></div>':''
+ if(shell){let slider=$('spread');slider.value=spread*100;slider.oninput=()=>{spread=slider.value/100;slider.style.setProperty('--fill',slider.value+'%');$('percent').textContent=slider.value+'%';dirty=true};slider.oninput()}
+ $('layers').innerHTML='';for(let [id,n,f] of g?galdefs:shell?shelldefs:defs){let el=document.createElement('label');el.className='row';el.innerHTML='<i style="--c:'+f+'"></i><span>'+n+'</span><input type="checkbox" role="switch">';let cb=el.lastElementChild;cb.checked=display[id]!==false;cb.onchange=()=>{display[id]=cb.checked;dirty=true};$('layers').append(el)}
+ $('modes').innerHTML=''
+ ;(g?['Galaxy','Sun','Earth']:['Day','Year','Together']).forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{if(!shell||g)setMode(i);else {setMode(i);$('intro').textContent=['Watch one daily turn beneath the shells. The stellar markers travel with the sky.','Watch the Sun travel through the 27 divisions of the stellar shell over one year.','Three sky turns represent a year of solar travel. Expand the shells to compare the layers.'][i]}};$('modes').append(b)})
+ $('topview').textContent=g?'Above':'Pole';setMode(g?0:2,true)
+ if((g?'#akashaganga':shell?'#shells':'#sphere')!==location.hash)try{history.replaceState(null,'',g?'#akashaganga':shell?'#shells':'#sphere')}catch{}
+}
+function toggle(v){play=v;$('play').title=v?'Pause':'Play';$('play').setAttribute('aria-label',$('play').title);$('play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(v?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3l15 9-15 9z')+'"/></svg>'}
+$('play').onclick=()=>toggle(!play);$('rewind').onclick=()=>{ph=0;dirty=true}
+$('galaxy').onclick=()=>setup(1);$('sphere').onclick=()=>setup(0);$('shells').onclick=()=>setup(2)
+$('speed').onclick=()=>{speed=({.25:.5,.5:1,1:2,2:4,4:.25})[speed];$('speed').textContent=speed+'×'}
+$('progress').oninput=e=>{toggle(false);ph=e.target.value/10000;dirty=true}
+$('front').onclick=()=>{yaw=g?0:PI/2+(mode===0?1:mode===1?0:3)*T*ph;pitch=.003;scale=1;dirty=true}
+$('topview').onclick=()=>{yaw=0;pitch=PI/2;scale=1;dirty=true}
+$('restore').onclick=camera
+const zoom=f=>{scale=Math.max(.5,Math.min(3.7,scale*f));dirty=true}
+$('plus').onclick=()=>zoom(1.15);$('minus').onclick=()=>zoom(1/1.15)
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
+const pts=new Map(),dist=()=>{let [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])}
+cv.onpointermove=e=>{let v=pts.get(e.pointerId);if(!v)return
+ let d=pts.size===2?dist():0;pts.set(e.pointerId,[e.clientX,e.clientY]);if(d){zoom(dist()/d);return}
+ yaw+=(e.clientX-v[0])*.008;pitch=Math.max(-PI/2,Math.min(PI/2,pitch+(e.clientY-v[1])*.008));dirty=true}
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=e=>pts.delete(e.pointerId)
+cv.onkeydown=e=>{if(![' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','=','+','-'].includes(e.key))return;e.preventDefault();if(e.key===' ')toggle(!play);if(e.key.startsWith('Arrow')){yaw+=e.key==='ArrowRight'?.1:e.key==='ArrowLeft'?-.1:0;pitch=Math.max(-PI/2,Math.min(PI/2,pitch+(e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0)))}else if(e.key!==' ')zoom(e.key==='-'?.88:1.13);dirty=true}
+$('guide').onclick=()=>$('notes').showModal();$('close').onclick=()=>$('notes').close();$('guide').setAttribute('aria-label','Model guide')
+function tick(time){
+ let delta=Math.min(.12,(time-clock)/1000);if(!dirty&&(!play||time-clock<31||$('notes').open)){if(!play||$('notes').open)clock=time;requestAnimationFrame(tick);return}
+ clock=time;if(play&&!dirty)ph+=delta*speed/(g?52:[26,68,68][mode]);dirty=false
+ let t=ph%1;if(!play&&ph===1)t=1
+ center=(h-44)/2+4;unit=Math.min((h-76)/2.52,(w-28)/2.44)*scale*(g?[1.15,3.16,2.36][mode]:1);ctx.clearRect(0,0,w,h)
+ if(g)gal(ph,t);else (shell?shells:renderSphere)(mode===0?ph*4320000/1582237828:ph,mode===0?-ph*T:mode===1?0:-ph*T*3)
+ $('progress').value=t*10000;$('progress').style.setProperty('--fill',t*100+'%')
+ $('time').textContent=g?(t*100).toFixed(1)+'%':mode===0?(t*23.93447).toFixed(2)+' h':(t*365.25876).toFixed(1)+' days'
+ requestAnimationFrame(tick)
+}
+function route(){
+ setup(location.hash==='#sphere'?0:location.hash==='#akashaganga'?1:2)
+}
+window.addEventListener('hashchange',route);route();toggle(play);new ResizeObserver(resize).observe($('scene'));resize();requestAnimationFrame(tick)
+
+</script></body></html>
