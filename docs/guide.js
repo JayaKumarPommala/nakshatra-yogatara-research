@@ -168,17 +168,21 @@ parts.forEach((part, i) => {
     b = stations[20 - i];
   const button = document.createElement("button");
   button.className = "pair";
+  button.dataset.right = String(a.id);
   button.innerHTML = `<span>${a.name}</span><span>${part}</span><span>${b.name}</span>`;
   button.onclick = () => {
     document
       .querySelectorAll(".pair")
       .forEach((p) => p.setAttribute("aria-pressed", String(p === button)));
     $("duo").innerHTML =
-      `<div class="over">${part} · ${i >= 4 && i < 12 ? "Reversed order" : "Named pair"}</div><p>${a.name} · ${a.star}<br>${b.name} · ${b.star}</p>${(Math.acos(clamp(dot(dirs[a.id - 1], dirs[b.id - 1]), -1, 1)) / rad).toFixed(1)}° apart on the J499 sphere`;
+      `<div class="over">${part} · ${i >= 4 && i < 12 ? "Reversed order" : "Named pair"}</div><p>${a.name} · ${a.star}<br>${b.name} · ${b.star}</p>${(Math.acos(clamp(dot(dirs[a.id - 1], dirs[b.id - 1]), -1, 1)) / rad).toFixed(1)}° apart on the J499 sphere<br><a class="motion-link" href="shishumara.html?right=${a.id}">See this pair in 3D <span aria-hidden="true">→</span></a>`;
   };
   $("pairlist").append(button);
 });
-$("pairlist").firstChild.click();
+// The atlas and animation list the same pairs in opposite directions.
+const rightId = new URLSearchParams(location.search).get("right");
+const pairButtons = [...$("pairlist").children];
+(pairButtons.find((button) => button.dataset.right === rightId) || pairButtons[0]).click();
 const links = [...document.querySelectorAll("nav a")];
 function locationMark() {
   const section =

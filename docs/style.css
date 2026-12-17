@@ -477,6 +477,47 @@ small.L {
   display: flex;
   margin: 24px auto 0;
 }
+.motion-link {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 0;
+  margin-right: 8px;
+}
+.choice .gold {
+  margin-right: 12px;
+}
+.motion-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.motion-preview {
+  display: block;
+  max-width: 460px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background: var(--ink);
+}
+.motion-preview:hover {
+  border-color: var(--gold);
+}
+.motion-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.motion-preview > span {
+  display: block;
+  padding: 10px 16px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.motion-preview span span {
+  margin-right: 8px;
+}
 #pairs {
   background: #0b1c2d;
   border-block: 1px solid var(--edge);
@@ -771,6 +812,7 @@ dialog .gold {
     margin: 6px 0 13px;
   }
   .choice .gold {
+    margin-right: 0;
     width: 100%;
   }
   .legend {
