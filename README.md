@@ -31,4 +31,6 @@ The catalogue includes Abhijit. Four additional stars serve as checks. The worki
 
 [Website source](docs/) · [Data provenance and licence](data/README.md)
 
-GitHub Pages serves the [`gh-pages` branch](https://github.com/pommala08/nakshatra-yogatara-research/tree/gh-pages). To publish an update, copy the contents of `main/docs/` to that branch’s root and keep `.nojekyll` in place.
+GitHub Pages serves the [`gh-pages` branch](https://github.com/pommala08/nakshatra-yogatara-research/tree/gh-pages). Push website changes to `docs/` on `main`. The [publishing workflow](.github/workflows/publish-pages.yml) mirrors that folder to the root of `gh-pages`, keeps `.nojekyll`, and ensures a Pages build is scheduled. Files removed from `docs/` are removed from the published site. Edit the source on `main` to avoid losing changes on the next sync.
+
+[View publishing runs or retry a deployment](https://github.com/pommala08/nakshatra-yogatara-research/actions/workflows/publish-pages.yml) using **Run workflow** on `main`. The alternate site is hosted separately.
