@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nakṣatra Atlas · The 28 lunar mansions</title>
+    <meta
+      name="description"
+      content="Turn a historical sky model, see the 28 lunar mansions and compare the evidence for each proposed reference star."
+    />
+    <link rel="icon" href="assets/dial.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="assets/stars.js" defer></script>
+    <script src="sky.js" defer></script>
+    <script src="guide.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#catalogue">Skip to catalogue</a>
+    <header>
+      <div class="frame">
+        <a class="logo" href="#atlas"><img src="assets/dial.svg" alt="" />Nakṣatra Atlas</a>
+        <nav aria-label="Sections">
+          <a href="#atlas" class="active">Sky atlas</a><a href="#catalogue">Catalogue</a
+          ><a href="#pairs">Śiśumāra</a><a href="#guide">Field guide</a>
+        </nav>
+        <a class="source" href="https://github.com/pommala08/nakshatra-yogatara-research"
+          ><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 1a11 11 0 0 0-3.48 21.43c.55.1.75-.24.75-.53v-2.08c-3.06.67-3.7-1.29-3.7-1.29-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.38-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.43 10.43 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1.01.75 2.04v3.03c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"
+            /></svg
+          >GitHub</a
+        >
+      </div>
+    </header>
+    <main>
+      <section id="atlas">
+        <div class="frame hero">
+          <div class="intro">
+            <div class="over">The 28 lunar mansions</div>
+            <h1>Explore the <br />nakṣatras</h1>
+            <p>
+              Follow the Moon’s path through the sky. Each nakṣatra is a named station, and its
+              <em>yogatārā</em> is the star chosen to represent it.
+            </p>
+            <div class="choice">
+              <div class="step">
+                <button aria-label="Previous nakṣatra" id="prev">‹</button
+                ><span id="counter">04 / 28</span
+                ><button id="next" aria-label="Next nakṣatra">›</button>
+              </div>
+              <h2 id="current" aria-live="polite">Rohiṇī</h2>
+              <p id="star"></p>
+              <button id="detail" class="gold">View star group</button>
+            </div>
+          </div>
+          <div id="viewer">
+            <canvas
+              id="sky"
+              tabindex="0"
+              aria-label="Interactive 3D celestial sphere. Drag to rotate or use the arrow keys. Press Enter for the selected group."
+            ></canvas>
+            <div id="labels"></div>
+            <div id="epoch">J499 <span>·</span> Celestial sphere</div>
+            <div id="tools">
+              <button id="play" aria-label="Rotate sky" title="Rotate sky"></button
+              ><button id="plus" aria-label="Zoom in" title="Zoom in">+</button
+              ><button id="minus" aria-label="Zoom out" title="Zoom out">−</button
+              ><button id="home" aria-label="Recenter on selected star" title="Recenter"></button>
+            </div>
+            <div class="hint">Drag to rotate · Select a star</div>
+          </div>
+          <div class="legend">
+            <span><i></i>Reference stars</span><span><i></i>Ecliptic</span
+            ><span><i></i>Celestial equator</span
+            ><label><input id="compare" type="checkbox" /> Show historical positions</label>
+          </div>
+        </div>
+      </section>
+      <section id="catalogue" class="page frame">
+        <div class="over">Star catalogue</div>
+        <h2>Find a lunar mansion</h2>
+        <p>
+          Choose a row to see the proposed group and the evidence. The gap is the angle between a
+          candidate and the position reconstructed from the Sūrya Siddhānta. A small gap alone cannot
+          identify a star.
+        </p>
+        <div class="filters">
+          <input
+            type="search"
+            id="search"
+            aria-label="Search the catalogue"
+            placeholder="Search a name, star or HIP number"
+          /><select id="filter" aria-label="Evidence level">
+            <option value="">All evidence levels</option>
+            <option value="H">Strong support</option>
+            <option value="P">Plausible</option>
+            <option value="L">Leading candidate</option>
+            <option value="D">Disputed</option></select
+          ><output id="count" aria-live="polite"></output>
+        </div>
+        <div class="columns">
+          <span>Station</span><span>Nakṣatra</span><span>Proposed star</span><span>Gap</span
+          ><span>Evidence</span>
+        </div>
+        <div id="rows"></div>
+        <button id="expand" class="outline"></button>
+      </section>
+      <section id="pairs">
+        <div class="page frame split">
+          <div>
+            <div class="over">Śiśumāra</div>
+            <h2>Two sides of one figure</h2>
+            <p>
+              The Bhāgavata Purāṇa places fourteen mansions along each side of a celestial figure. Six
+              pairs are named. The other eight follow a reversed order along the ribs.
+            </p>
+            <p>
+              Choose a body part to compare the stars. Each row follows the text’s ordering. The angle
+              below comes from the two proposed stars.
+            </p>
+            <div id="duo" aria-live="polite"></div>
+            <a class="textlink" data-chapter="08-shishumara">Read the 14 + 14 study</a>
+          </div>
+          <div>
+            <div class="pairheads"><span>Right side</span><span>Left side</span></div>
+            <div id="pairlist"></div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="page frame">
+        <div class="over">Field guide</div>
+        <h2>How we identify a star</h2>
+        <p>
+          Begin with the description, reconstruct the observation, then check the result against the
+          sky.
+        </p>
+        <div class="cards">
+          <article>
+            <img src="assets/twins.svg" alt="Castor and Pollux, with Pollux farther east" />
+            <h3>Which twin?</h3>
+            <p>
+              The eastern member of Punarvasu is Pollux. It also comes within 0.36° of the historical
+              position. Other groups give conflicting answers.
+            </p>
+            <a data-chapter="04-five-cases">Compare five cases</a>
+          </article>
+          <article>
+            <img src="assets/sighting.svg" alt="Two sightings near the geometric horizon" />
+            <h3>Could both be seen?</h3>
+            <p>
+              From Ujjain in the model, Revatī and Citrā can both reach only 0.58° above the horizon
+              at once. A third star could help transfer a sighting.
+            </p>
+            <a data-chapter="06-instrument">Explore the instrument</a>
+          </article>
+          <article>
+            <img
+              src="assets/residuals.svg"
+              alt="Angular separation of Ārdrā and Mūla in the text and in the sky"
+            />
+            <h3>Can a rotation fix it?</h3>
+            <p>
+              Rotating a sphere preserves the angle between two stars. The 12.19° disagreement here
+              survives every change of orientation.
+            </p>
+            <a data-chapter="07-statistics">Check the tests</a>
+          </article>
+        </div>
+        <details open>
+          <summary>What does the 3D sphere show?</summary>
+          <p>
+            Each point is a direction from Earth. We look at the sphere from outside, with north
+            tilted slightly left and east tilted up near the centre. Distances from Earth are omitted.
+            The gold path is the ecliptic, the Sun’s annual path. The Moon travels close to it. The
+            blue path follows Earth’s equator projected into the sky.
+          </p>
+          <p>
+            J499 is a comparison epoch around 499 CE. We use the catalogue’s proper motions and
+            precession, and a 24° historical obliquity. Enabling historical positions adds hollow
+            coral marks and connects them to the proposed stars. The exact historical origin remains
+            open. The faint haze is illustrative. In the group charts, HIP numbers identify entries in
+            the Hipparcos star catalogue.
+          </p>
+        </details>
+        <details>
+          <summary>How certain are the identifications?</summary>
+          <p>
+            Strong support means several clues agree. Plausible marks a reasonable working choice. A
+            leading candidate has an important alternative. Disputed entries have unresolved evidence
+            or a clash between the selection rule and coordinates. These are research judgments.
+          </p>
+        </details>
+        <details>
+          <summary>Where are the sources and calculations?</summary>
+          <p>
+            Follow the <a data-chapter="C-sources">source list</a>, inspect the
+            <a data-chapter="A-readings">32 readings</a>, or run the
+            <a href="https://github.com/pommala08/nakshatra-yogatara-research/tree/main/python"
+              >Python experiments</a
+            >. The 28 stations include Abhijit. The other four objects are comparison stars.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        Nakṣatra Atlas · Research reconstruction
+        <span
+          >Star data adapted from <a href="https://github.com/astronexus/HYG-Database">HYG v4.1</a> by
+          David Nash ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span
+        >
+      </div>
+    </footer>
+    <dialog id="group">
+      <button id="close" aria-label="Close group">×</button>
+      <div id="contents"></div>
+      <button class="gold" id="locate">Locate on sphere</button>
+    </dialog>
+    <noscript
+      >Enable JavaScript to explore the model or read the linked research chapters on
+      GitHub.</noscript
+    >
+  </body>
+</html>
